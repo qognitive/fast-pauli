@@ -109,9 +109,9 @@ template <typename T, size_t ndim, typename U> std::mdspan<T, std::dextents<size
 }
 
 /**
- * @brief This function copyies the data in the nb::ndarray to "raw" data in a
- * std::vector. It also return the shape informate so we can easily create an
- * mdspan of this array. We choose *not* to reuturn the mdspan directly
+ * @brief This function copies the data in the nb::ndarray to "raw" data in a
+ * std::vector. It also return the shape information so we can easily create an
+ * mdspan of this array. We choose *not* to return the mdspan directly
  * because it can create a dangling reference if the vector is moved as well
  * (which is often the case).
  *
@@ -163,7 +163,7 @@ template <typename T, size_t ndim> nb::ndarray<nb::numpy, T> owning_ndarray_from
 
     nb::capsule deleter(tmp, [](void *data) noexcept { delete static_cast<Temp *>(data); });
 
-    // TODO can we do this without speciyfin that it's a numpy array?
+    // TODO can we do this without specifying that it's a numpy array?
     return nb::ndarray<nb::numpy, T>(
         /*data*/ tmp->data.data(),
         /*ndim*/ shape.size(),

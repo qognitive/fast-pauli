@@ -361,7 +361,7 @@ struct PauliString
      * @brief Apply the PauliString to a batch of states. This function takes a
      * different shape of the states than the other apply functions. here all the
      * states (new and old) are transposed so their shape is (n_dims x n_states).
-     * All the new_stats are overwritten, no need to initialize.
+     * All the new_states are overwritten, no need to initialize.
      *
      * This performs following matrix-matrix multiplication \f$ \mathcal{\hat{P}}
      * \hat{\Psi} \f$ where matrix \f$ \hat{\Psi} \f$ has \f$ \ket{\psi_t} \f$ as
@@ -370,7 +370,7 @@ struct PauliString
      * @tparam T The floating point base to use for all the complex numbers
      * @param new_states_T The output states after applying the PauliString
      * (n_dim x n_states)
-     * @param states_T THe original states to apply the PauliString to
+     * @param states_T The original states to apply the PauliString to
      * (n_dim x n_states)
      * @param c Multiplication factor to apply to the PauliString
      */
@@ -401,7 +401,7 @@ struct PauliString
 
         __input_checks_apply_batch(new_states_T, states_T);
 
-        // WARNING: can't use structugred bindings here because of a bug in LLVM
+        // WARNING: can't use structured bindings here because of a bug in LLVM
         // https://github.com/llvm/llvm-project/issues/63152
         std::vector<size_t> k;
         std::vector<std::complex<T>> m;
@@ -463,7 +463,7 @@ struct PauliString
      * @tparam T The floating point base to use for all the complex numbers
      * @param expectation_vals_out accumulator for expectation values for each
      * state in the batch
-     * @param states THe original states to apply the PauliString to
+     * @param states The original states to apply the PauliString to
      * (n_dim x n_states)
      * @param c Multiplication factor to apply to the PauliString
      */

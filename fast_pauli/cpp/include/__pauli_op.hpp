@@ -357,7 +357,7 @@ template <std::floating_point T, typename H = std::complex<T>> struct PauliOp
      * \f$ \big( \sum_i h_i \mathcal{\hat{P}}_i \big) \hat{\psi} \f$
      *
      * @param state_out The output state after applying the PauliOp
-     * @param states THe original state to apply the PauliOp to
+     * @param states The original state to apply the PauliOp to
      */
     void apply(mdspan<std::complex<T>, std::dextents<size_t, 1>> state_out,
                mdspan<std::complex<T>, std::dextents<size_t, 1>> const state) const
@@ -384,7 +384,7 @@ template <std::floating_point T, typename H = std::complex<T>> struct PauliOp
     /**
      * @brief Apply the PauliOp to a batch of states. Here all the
      * states (new and old) are transposed so their shape is (n_dims x n_states).
-     * All the new_stats are overwritten, no need to initialize.
+     * All the new_states are overwritten, no need to initialize.
      *
      * This performs following matrix-matrix multiplication
      * \f$ \big( \sum_i h_i \mathcal{\hat{P}}_i \big) \hat{\Psi} \f$
@@ -392,7 +392,7 @@ template <std::floating_point T, typename H = std::complex<T>> struct PauliOp
      *
      * @param new_states The output states after applying the PauliOp
      * (n_dim x n_states)
-     * @param states THe original states to apply the PauliOp to
+     * @param states The original states to apply the PauliOp to
      * (n_dim x n_states)
      */
 
