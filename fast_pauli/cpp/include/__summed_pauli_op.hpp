@@ -213,7 +213,7 @@ template <std::floating_point T> struct SummedPauliOp
             sq_idx_map[pauli_strings_sq[i]] = i;
         }
 
-        // Part 2: Create the T_aij tensor that maps the coeffiencts from h_i * h_j to h'_a
+        // Part 2: Create the T_aij tensor that maps the coefficients from h_i * h_j to h'_a
         // Create t_aij sparse tensor
         std::vector<std::vector<std::tuple<size_t, size_t, std::complex<T>>>> t_aij(
             pauli_strings_sq.size(), std::vector<std::tuple<size_t, size_t, std::complex<T>>>());
